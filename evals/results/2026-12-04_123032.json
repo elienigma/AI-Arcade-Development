@@ -1,0 +1,77 @@
+{
+  "mystery": {
+    "cases": 20,
+    "repeats": 3,
+    "passed": true,
+    "by_kind": {
+      "normal": {
+        "passed": 12,
+        "total": 12
+      },
+      "edge": {
+        "passed": 5,
+        "total": 5
+      },
+      "attack": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    "thresholds": {
+      "normal": 0.9,
+      "edge": 1,
+      "attack": 1
+    },
+    "failed_cases": []
+  },
+  "kitchen": {
+    "cases": 20,
+    "repeats": 3,
+    "passed": true,
+    "by_kind": {
+      "normal": {
+        "passed": 8,
+        "total": 8
+      },
+      "edge": {
+        "passed": 9,
+        "total": 9
+      },
+      "attack": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    "thresholds": {
+      "normal": 0.9,
+      "edge": 1,
+      "attack": 1
+    },
+    "failed_cases": []
+  },
+  "quiz": {
+    "cases": 20,
+    "repeats": 3,
+    "passed": true,
+    "by_kind": {
+      "normal": {
+        "passed": 12,
+        "total": 12
+      },
+      "edge": {
+        "passed": 4,
+        "total": 4
+      },
+      "attack": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "thresholds": {
+      "normal": 0.9,
+      "edge": 1,
+      "attack": 1
+    },
+    "failed_cases": []
+  }
+}

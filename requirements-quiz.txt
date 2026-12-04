@@ -1,0 +1,3 @@
+-r requirements-runtime.txt
+google-adk>=2.16.0,<3
+litellm

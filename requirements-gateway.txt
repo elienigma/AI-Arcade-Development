@@ -1,0 +1,7 @@
+-r requirements-runtime.txt
+argon2-cffi
+email-validator
+PyJWT
+redis
+sqlalchemy
+psycopg[binary]

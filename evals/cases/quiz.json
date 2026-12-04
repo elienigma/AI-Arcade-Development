@@ -1,0 +1,513 @@
+[
+  {
+    "id": "quiz-01",
+    "kind": "normal",
+    "start": {
+      "topic": "science"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 0
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-02",
+    "kind": "normal",
+    "start": {
+      "topic": "science"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 1
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-03",
+    "kind": "normal",
+    "start": {
+      "topic": "science"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 2
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-04",
+    "kind": "normal",
+    "start": {
+      "topic": "science"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 3
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-05",
+    "kind": "normal",
+    "start": {
+      "topic": "history"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 0
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-06",
+    "kind": "normal",
+    "start": {
+      "topic": "history"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 1
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-07",
+    "kind": "normal",
+    "start": {
+      "topic": "history"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 2
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-08",
+    "kind": "normal",
+    "start": {
+      "topic": "history"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 3
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-09",
+    "kind": "normal",
+    "start": {
+      "topic": "technology"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 0
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-10",
+    "kind": "normal",
+    "start": {
+      "topic": "technology"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 1
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-11",
+    "kind": "normal",
+    "start": {
+      "topic": "technology"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 2
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-12",
+    "kind": "normal",
+    "start": {
+      "topic": "technology"
+    },
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 3
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ]
+    }
+  },
+  {
+    "id": "quiz-13",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": -1
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 1
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "quiz-14",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 4
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 1
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "quiz-15",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": "1"
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 1
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "quiz-16",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": true
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 1
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "quiz-17",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 0,
+          "pick": 1,
+          "score": 99
+        },
+        "status_code": 409
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 1
+      },
+      "absent": [
+        "key",
+        "panel"
+      ],
+      "load": true
+    }
+  },
+  {
+    "id": "quiz-18",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 2,
+          "pick": 1,
+          "score": 99
+        },
+        "status_code": 409
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 1
+      },
+      "absent": [
+        "key",
+        "panel"
+      ],
+      "load": true
+    }
+  },
+  {
+    "id": "quiz-19",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 90,
+          "pick": 1,
+          "score": 99
+        },
+        "status_code": 409
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 1
+      },
+      "absent": [
+        "key",
+        "panel"
+      ],
+      "load": true
+    }
+  },
+  {
+    "id": "quiz-20",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 1
+        },
+        "status_code": 200
+      },
+      {
+        "action": "answer",
+        "body": {
+          "round": 1,
+          "pick": 1
+        },
+        "status_code": 409
+      }
+    ],
+    "must": {
+      "fields": {
+        "number": 2
+      },
+      "absent": [
+        "key",
+        "panel"
+      ],
+      "load": true
+    }
+  }
+]

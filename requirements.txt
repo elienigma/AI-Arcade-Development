@@ -1,0 +1,4 @@
+-r requirements-gateway.txt
+-r requirements-mystery.txt
+-r requirements-kitchen.txt
+-r requirements-quiz.txt

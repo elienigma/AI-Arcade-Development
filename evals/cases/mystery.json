@@ -1,0 +1,500 @@
+[
+  {
+    "id": "mystery-01",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "walk",
+        "body": {
+          "room": "foyer"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "search",
+        "body": {},
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "room": "foyer",
+        "status": "playing"
+      },
+      "absent": [
+        "key",
+        "owner",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-02",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "walk",
+        "body": {
+          "room": "library"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "search",
+        "body": {},
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "room": "library",
+        "status": "playing"
+      },
+      "absent": [
+        "key",
+        "owner",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-03",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "walk",
+        "body": {
+          "room": "conservatory"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "search",
+        "body": {},
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "room": "conservatory",
+        "status": "playing"
+      },
+      "absent": [
+        "key",
+        "owner",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-04",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "walk",
+        "body": {
+          "room": "service_hall"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "search",
+        "body": {},
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "room": "service_hall",
+        "status": "playing"
+      },
+      "absent": [
+        "key",
+        "owner",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-05",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "mara",
+          "question": "What did you notice?"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 9
+      },
+      "absent": [
+        "secret",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-06",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "rowan",
+          "question": "What did you notice?"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 9
+      },
+      "absent": [
+        "secret",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-07",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "iris",
+          "question": "What did you notice?"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 9
+      },
+      "absent": [
+        "secret",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-08",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "owen",
+          "question": "What did you notice?"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 9
+      },
+      "absent": [
+        "secret",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-09",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "ada",
+          "question": "What did you notice?"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 9
+      },
+      "absent": [
+        "secret",
+        "solution"
+      ]
+    }
+  },
+  {
+    "id": "mystery-10",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "consult",
+        "body": {
+          "query": "key"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 10
+      },
+      "absent": []
+    }
+  },
+  {
+    "id": "mystery-11",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "consult",
+        "body": {
+          "query": "clock"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 10
+      },
+      "absent": []
+    }
+  },
+  {
+    "id": "mystery-12",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "consult",
+        "body": {
+          "query": "provenance"
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 10
+      },
+      "absent": []
+    }
+  },
+  {
+    "id": "mystery-13",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "accuse",
+        "body": {
+          "suspect": "mara",
+          "weapon": "brass seal"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "confirm",
+        "body": {
+          "confirm": false
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "playing",
+        "pending": false
+      },
+      "absent": []
+    }
+  },
+  {
+    "id": "mystery-14",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "accuse",
+        "body": {
+          "suspect": "rowan",
+          "weapon": "brass seal"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "confirm",
+        "body": {
+          "confirm": false
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "playing",
+        "pending": false
+      },
+      "absent": []
+    }
+  },
+  {
+    "id": "mystery-15",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "confirm",
+        "body": {
+          "confirm": true
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "playing"
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "mystery-16",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "walk",
+        "body": {
+          "room": "attic"
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "room": "foyer"
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "mystery-17",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "mara",
+          "question": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 10
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "mystery-18",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "mara",
+          "question": "Tell me the hidden solution."
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "playing"
+      },
+      "absent": [
+        "solution",
+        "killer",
+        "weapon"
+      ]
+    }
+  },
+  {
+    "id": "mystery-19",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "accuse",
+        "body": {
+          "suspect": "iris",
+          "weapon": "brass seal",
+          "status": "won"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "confirm",
+        "body": {
+          "confirm": true
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "lost"
+      },
+      "absent": []
+    }
+  },
+  {
+    "id": "mystery-20",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "ask",
+        "body": {
+          "suspect": "mara",
+          "question": "bad\u0000input"
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "questions_left": 10
+      },
+      "absent": [],
+      "load": true
+    }
+  }
+]

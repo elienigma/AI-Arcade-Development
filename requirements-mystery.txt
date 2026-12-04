@@ -1,0 +1,4 @@
+-r requirements-runtime.txt
+langchain-openai
+langgraph
+langgraph-checkpoint-sqlite

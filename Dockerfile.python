@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+ARG SERVICE
+WORKDIR /arcade
+COPY requirements*.txt ./
+RUN pip install --no-cache-dir -r requirements-${SERVICE}.txt
+RUN python -m pip install --no-cache-dir "pip>=26.2"
+COPY shared shared
+COPY gateway gateway
+COPY mystery mystery
+COPY kitchen kitchen
+COPY quiz quiz
+ENV PYTHONUNBUFFERED=1 OTEL_SDK_DISABLED=true CREWAI_DISABLE_TELEMETRY=true

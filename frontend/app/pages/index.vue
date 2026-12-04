@@ -1,0 +1,20 @@
+<script setup lang="ts">
+definePageMeta({ middleware: 'account' })
+const { player } = useArcade()
+</script>
+
+<template>
+  <main class="page lobby">
+    <h1>Choose your game<span>.</span></h1>
+    <p class="muted">Welcome{{ player ? ', ' + player.username : '' }}.</p>
+    <div class="game-grid">
+      <article v-for="(game, key) in arcadeGames" :key="key" class="game-card" :class="key">
+        <div class="card-art"><span>{{ game.icon }}</span></div>
+        <div class="card-body">
+          <h2>{{ game.title }}</h2><p>{{ game.details }}</p>
+          <div class="inline"><NuxtLink :to="'/games/' + key" class="primary">Play</NuxtLink><NuxtLink :to="'/games/' + key + '/leaderboard'">Leaderboard</NuxtLink></div>
+        </div>
+      </article>
+    </div>
+  </main>
+</template>

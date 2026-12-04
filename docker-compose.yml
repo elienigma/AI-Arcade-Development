@@ -1,0 +1,71 @@
+x-game: &game
+  env_file: .env
+  volumes: [arcade-data:/arcade/data]
+  environment:
+    ARCADE_DATA: /arcade/data
+    OTEL_SDK_DISABLED: 'true'
+    CREWAI_DISABLE_TELEMETRY: 'true'
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: arcade
+      POSTGRES_USER: arcade
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python configure.py first}
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U arcade"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes: [pg-data:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+  mailpit:
+    image: axllent/mailpit
+    ports: ['127.0.0.1:8025:8025']
+  mystery:
+    <<: *game
+    build: {context: ., dockerfile: Dockerfile.python, args: {SERVICE: mystery}}
+    command: [uvicorn, mystery.main:app, --host, 0.0.0.0, --port, '8301', --no-access-log, --no-proxy-headers]
+  kitchen:
+    <<: *game
+    build: {context: ., dockerfile: Dockerfile.python, args: {SERVICE: kitchen}}
+    command: [uvicorn, kitchen.main:app, --host, 0.0.0.0, --port, '8302', --no-access-log, --no-proxy-headers]
+  quiz:
+    <<: *game
+    build: {context: ., dockerfile: Dockerfile.python, args: {SERVICE: quiz}}
+    command: [uvicorn, quiz.main:app, --host, 0.0.0.0, --port, '8303', --no-access-log, --no-proxy-headers]
+  gateway:
+    <<: *game
+    build: {context: ., dockerfile: Dockerfile.python, args: {SERVICE: gateway}}
+    environment:
+      DATABASE_URL: postgresql+psycopg://arcade:${POSTGRES_PASSWORD}@postgres/arcade
+      REDIS_URL: redis://redis:6379/0
+      MYSTERY_URL: http://mystery:8301
+      KITCHEN_URL: http://kitchen:8302
+      QUIZ_URL: http://quiz:8303
+      SMTP_HOST: mailpit
+      SMTP_PORT: '1025'
+      SECURE_COOKIES: ${SECURE_COOKIES:-0}
+    command: [uvicorn, gateway.main:app, --host, 0.0.0.0, --port, '8300', --no-access-log, --no-proxy-headers]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+  frontend:
+    build: ./frontend
+    env_file: .env
+    environment: {GATEWAY_URL: 'http://gateway:8300'}
+    ports: ['127.0.0.1:3100:3100']
+    depends_on: [gateway]
+  https:
+    image: caddy:2.11.9
+    profiles: [tls]
+    ports: ['127.0.0.1:3443:3443', '127.0.0.1:3080:3080']
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [frontend]
+volumes:
+  arcade-data:
+  pg-data:
+  caddy-data:

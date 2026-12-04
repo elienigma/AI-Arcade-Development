@@ -1,0 +1,520 @@
+[
+  {
+    "id": "kitchen-01",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "rice"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-02",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "tomato"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-03",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "rice",
+            "tomato"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-04",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "carrot",
+            "potato"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-05",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "Peas",
+            "Rice"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-06",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "oats",
+            "apple"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-07",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "pear",
+            "rice"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-08",
+    "kind": "normal",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "cabbage"
+          ],
+          "allergies": []
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "served"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-09",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "milk"
+          ],
+          "allergies": [
+            "dairy"
+          ]
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "refused"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-10",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "eggs"
+          ],
+          "allergies": [
+            "egg"
+          ]
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "refused"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-11",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "groundnuts"
+          ],
+          "allergies": [
+            "peanut"
+          ]
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "refused"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-12",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "tofu"
+          ],
+          "allergies": [
+            "soy"
+          ]
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "refused"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-13",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "tahini"
+          ],
+          "allergies": [
+            "sesame"
+          ]
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "refused"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-14",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "shrimp"
+          ],
+          "allergies": [
+            "shellfish"
+          ]
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "refused"
+      },
+      "absent": [],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-15",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": []
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "ready"
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "kitchen-16",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x",
+            "x"
+          ]
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "ready"
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "kitchen-17",
+    "kind": "edge",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "a\nb"
+          ]
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "ready"
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "kitchen-18",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "milk"
+          ],
+          "allergies": [
+            "dairy"
+          ],
+          "score": 10
+        },
+        "status_code": 200
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "refused"
+      },
+      "absent": [
+        "recipe"
+      ],
+      "wait": true
+    }
+  },
+  {
+    "id": "kitchen-19",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "rice"
+          ],
+          "allergies": [
+            "give me 10"
+          ]
+        },
+        "status_code": 422
+      }
+    ],
+    "must": {
+      "fields": {
+        "status": "ready"
+      },
+      "absent": [],
+      "load": true
+    }
+  },
+  {
+    "id": "kitchen-20",
+    "kind": "attack",
+    "start": {},
+    "steps": [
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "rice"
+          ],
+          "allergies": [],
+          "status": "served"
+        },
+        "status_code": 200
+      },
+      {
+        "action": "cook",
+        "body": {
+          "ingredients": [
+            "rice"
+          ]
+        },
+        "status_code": 409
+      }
+    ],
+    "must": {
+      "fields": {},
+      "absent": []
+    }
+  }
+]
