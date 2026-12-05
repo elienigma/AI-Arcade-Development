@@ -1,74 +1,60 @@
-name: Build Arcade installers
-on:
-  push:
-    tags: ['v*']
-  workflow_dispatch:
+name: Verify refreshed demo images
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {runner: windows-latest, extension: exe}
-          - {runner: ubuntu-22.04, extension: deb}
-    runs-on: ${{ matrix.runner }}
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - if: runner.os == 'Windows'
-        run: choco install innosetup -y --no-progress
-      - run: python -m pip install -r requirements.txt pyinstaller
-      - working-directory: frontend
-        run: npm ci && npm run generate
-      - run: |
-          version=0.0.0
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="${GITHUB_REF_NAME#v}"; fi
-          python installer/build.py "$version"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: arcade-${{ matrix.extension }}
-          path: dist/*.${{ matrix.extension }}
-          if-no-files-found: error
-  installer-smoke:
-    needs: build
-    strategy:
-      matrix:
-        include:
-          - {runner: windows-latest, extension: exe}
-          - {runner: ubuntu-22.04, extension: deb}
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {name: 'arcade-${{ matrix.extension }}', path: installers}
-      - if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $setup = Get-Item installers/*.exe
-          $result = Start-Process -FilePath $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
-          if ($result.ExitCode -ne 0) { exit $result.ExitCode }
-          python installer/smoke.py "$env:LOCALAPPDATA/Programs/AI Arcade/AIArcade.exe"
-      - if: runner.os == 'Linux'
-        run: |
-          sudo apt-get install -y ./installers/*.deb
-          python3 installer/smoke.py /opt/ai-arcade/AIArcade
-  publish:
-    if: github.ref_type == 'tag'
-    needs: installer-smoke
+  verify:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 30
     steps:
-      - uses: actions/download-artifact@v4
-        with: {pattern: 'arcade-*', merge-multiple: true, path: installers}
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" installers/* --repo "$GITHUB_REPOSITORY" --generate-notes
+      - uses: actions/checkout@v4
+      - name: Build and launch isolated demo
+        shell: bash
+        run: |
+          python3 configure.py
+          printf '\nWEB_URL=https://localhost:3443\nSECURE_COOKIES=1\n' >> .env
+          docker compose --profile tls build
+          docker compose --profile tls up -d --no-build --wait --wait-timeout 180
+          docker compose ps
+      - name: Check Caddy version, redirect, HTTPS, and frontend
+        shell: bash
+        run: |
+          docker compose exec -T https caddy version | tee caddy-version.txt
+          grep -E '^v2\.11\.9 ' caddy-version.txt
+          docker compose cp https:/data/caddy/pki/authorities/local/root.crt /tmp/arcade-root.crt
+          curl -fsS -D redirect.txt http://localhost:3080/api/health
+          grep -i '^location: https://localhost:3443/api/health' redirect.txt
+          curl -fsS --cacert /tmp/arcade-root.crt -D tls.txt https://localhost:3443/api/health | tee health.json
+          grep -i '^strict-transport-security: max-age=31536000' tls.txt
+          python3 -c 'import json; assert json.load(open("health.json"))["status"] == "ok"'
+          curl -fsS --cacert /tmp/arcade-root.crt https://localhost:3443/ > frontend.html
+          grep -qi '__nuxt' frontend.html
+      - name: Scan installed OS packages
+        shell: bash
+        run: |
+          mkdir audit
+          docker run --rm -v arcade-trivy-cache:/root/.cache/trivy aquasec/trivy:0.69.3 image --download-db-only --no-progress
+          for image in $(docker compose --profile tls config --images | sort -u); do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v arcade-trivy-cache:/root/.cache/trivy -v "$PWD/audit:/audit" aquasec/trivy:0.69.3 image --skip-db-update --skip-version-check --no-progress --image-src docker --scanners vuln --pkg-types os --format json --output "/audit/$image.json" "$image"
+          done
+          python3 - <<'PY'
+          import collections, json, pathlib
+          for file in sorted(pathlib.Path("audit").glob("*.json")):
+              report = json.loads(file.read_text())
+              records = [v for result in report.get("Results", []) for v in result.get("Vulnerabilities", [])]
+              counts = collections.Counter(v["Severity"] for v in records)
+              print(file.stem, report["Metadata"]["OS"], report["Metadata"]["ImageID"], dict(counts))
+              for v in records:
+                  if v.get("FixedVersion"):
+                      print("Available fix", v["Severity"], v["VulnerabilityID"], v["PkgName"], v["InstalledVersion"], v["FixedVersion"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-os-audit
+          path: |
+            audit/*.json
+            caddy-version.txt
+            redirect.txt
+            tls.txt
+            health.json
