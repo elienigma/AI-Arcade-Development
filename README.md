@@ -37,6 +37,6 @@ Each leaderboard is calculated from gateway-recorded results. Mystery uses cases
 
 The December 4, 2026 benchmark measured 20 games per title. The 60 measured games used 830 model calls at an estimated total cost of $0.0490, excluding warm-ups. See the [benchmark report](reports/cost_report_2026-12-04.md) and [offline evaluations](evals/results/).
 
-Windows and Ubuntu installer verification is pending. The release workflow supports a manual test build and checks each installer on a fresh runner before publishing a tagged release.
+The Windows EXE and Ubuntu 22.04 DEB passed installation and launch checks on fresh GitHub-hosted runners. The manual verification run produced test artifacts. [Installer verification run](https://github.com/elienigma/AI-Arcade-Development/actions/runs/47474904115)
 
 See [Architecture](ARCHITECTURE.md), [AI harness](HARNESS.md), [production plan](PRODUCTION.md), and [security verification](SECURITY.md).

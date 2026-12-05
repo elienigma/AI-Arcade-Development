@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {"dev":"nuxt dev --host 127.0.0.1 --port 3100","build":"nuxt build","generate":"nuxt generate"},
-  "dependencies":{"nuxt":"^4.2.0"},
+  "dependencies":{"nuxt":"^4.2.0","three":"0.187.0"},
+  "devDependencies":{"@types/three":"0.187.0"},
   "overrides": {
     "@mapbox/node-pre-gyp": {"tar": "8.1.2"},
     "readdir-glob": {"minimatch": "11.0.10"}

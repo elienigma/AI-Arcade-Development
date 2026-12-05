@@ -9,10 +9,11 @@ const { player } = useArcade()
     <p class="muted">Welcome{{ player ? ', ' + player.username : '' }}.</p>
     <div class="game-grid">
       <article v-for="(game, key) in arcadeGames" :key="key" class="game-card" :class="key">
-        <div class="card-art"><span>{{ game.icon }}</span></div>
+        <div class="card-art" aria-hidden="true"><i></i><span>{{ game.icon }}</span></div>
         <div class="card-body">
+          <p class="eyebrow">{{ game.subtitle }}</p>
           <h2>{{ game.title }}</h2><p>{{ game.details }}</p>
-          <div class="inline"><NuxtLink :to="'/games/' + key" class="primary">Play</NuxtLink><NuxtLink :to="'/games/' + key + '/leaderboard'">Leaderboard</NuxtLink></div>
+          <div class="inline"><NuxtLink :to="'/games/' + key" class="primary" :aria-label="'Play ' + game.title">Play →</NuxtLink><NuxtLink :to="'/games/' + key + '/leaderboard'" :aria-label="game.title + ' leaderboard'">Leaderboard</NuxtLink></div>
         </div>
       </article>
     </div>

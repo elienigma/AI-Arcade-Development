@@ -1,0 +1,5 @@
+Found 2 known vulnerabilities in 1 package
+Name       Version ID             Fix Versions
+---------- ------- -------------- --------------
+google-adk 1.10.0  PYSEC-2026-344 1.28.1,2.0.0a2
+google-adk 1.10.0  PYSEC-2026-344 1.28.1,2.0.0a2

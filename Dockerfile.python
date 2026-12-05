@@ -9,4 +9,6 @@ COPY gateway gateway
 COPY mystery mystery
 COPY kitchen kitchen
 COPY quiz quiz
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 ENV PYTHONUNBUFFERED=1 OTEL_SDK_DISABLED=true CREWAI_DISABLE_TELEMETRY=true

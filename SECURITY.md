@@ -36,14 +36,45 @@ Recorded on 2026-12-04 in the Windows `arcade` Conda environment. All four comma
 
 The regression suite completed with zero failures and zero errors. Its warnings included framework deprecations. The separate offline evaluation passed all 20 cases per game across three repeats and recorded no failed cases. [Saved evaluation result](evals/results/2026-12-04_163729.json)
 
-## Demo evidence still required
+## Demo evidence
 
 On 2026-12-04 a disposable player registered in Microsoft Edge, finished all three practice games, appeared on each full leaderboard, signed out, received a Mailpit reset code, set a new password, and signed in again. Browser screenshots show [Mystery](evidence/browser/mystery.png), [Kitchen](evidence/browser/kitchen.png), and [Quiz](evidence/browser/quiz.png).
 
 The isolated Compose TLS profile returned HTTP 301 from the HTTP health URL to HTTPS. The HTTPS health call returned 200 after validating the server certificate against the test stack's Caddy root, with HSTS max-age 31536000. A separate HTTP smoke load of 20 health requests with four concurrent clients returned 20 successes and 20 distinct gateway request IDs. Median latency was 9.8 ms and p95 was 2063.4 ms. This sample covers the health route.
 
-Use a disposable local account. Set WEB_URL=https://localhost:3443 and SECURE_COOKIES=1 in .env, start the Compose tls profile, and trust the locally generated Caddy CA on your own demo machine. Use the HTTPS URL for the final demo. Run the instructor's HTTP versus HTTPS comparison on your own localhost traffic, redact disposable values in screenshots, and attach the figures here.
+### HTTP and HTTPS comparison
 
-The brief specifies Caddy 2.11.9 or newer. The supplied Compose file pins 2.11.9 and uses reverse_proxy. Before hand-in, review the Caddy and container OS advisories. Packet-capture evidence is pending.
+On 2026-12-05, Wireshark captured local sign-in traffic from Windows Command Prompt on the Npcap loopback adapter. The test used demo credentials. AI Arcade served direct HTTP on port 3100 and Caddy served HTTPS on port 3443 using its local CA. The HTTPS retry used the exported Caddy root and curl's best-effort revocation option after Windows reported that revocation status was unavailable.
 
-The included tests exercise hashing, authentication, ownership, rate limiting and selected public-view fields. A complete response scan and clean-system installer checks are still required for final submission.
+**Figure 1. HTTP sign-in on port 3100.** Packet 84 shows `POST /api/auth/login` over HTTP/1.1. Wireshark decoded the unencrypted JSON body and displayed its `email` and `password` fields with their values collapsed.
+
+![Wireshark HTTP login request with the email and password field names visible](evidence/wireshark/http-login-evidence.png)
+
+**Figure 2. HTTPS sign-in on port 3443.** The capture shows TLS 1.2 Client Hello and Server Hello messages. Packet 14 shows encrypted application data sent to port 3443. The request path and JSON fields are encrypted in this capture.
+
+![Wireshark TLS handshake and encrypted application data on port 3443](evidence/wireshark/https-login-evidence.png)
+
+### Public response scan
+
+The 2026-12-05 practice-stack scan inspected 42 public gateway response bodies across account flows, all three games, and leaderboards. It found no private fields or values in the sampled bodies. [Response scan coverage and results](evidence/response-scan-2026-12-05.md)
+
+### Release verification
+
+For the final demo, use a disposable local account and the HTTPS URL. Set `WEB_URL=https://localhost:3443` and `SECURE_COOKIES=1` in `.env`, start the Compose TLS profile, and trust the locally generated Caddy CA on the demo machine.
+
+On 2026-12-05, the running demo reported Caddy 2.11.9, meeting the brief's minimum. The upstream release notes and published advisories were reviewed. The Compose proxy uses `reverse_proxy` with a local TLS CA. A live check returned HTTP 301 on port 3080 and HTTP 200 on port 3443 with `Strict-Transport-Security: max-age=31536000`. [Caddy release notes](https://github.com/caddyserver/caddy/releases/tag/v2.11.9) · [Caddy security advisories](https://github.com/caddyserver/caddy/security/advisories)
+
+The demo images used Alpine 3.24.4 for Caddy, PostgreSQL and Mailpit, Alpine 3.22.8 for Redis, Debian 12 for the frontend, and Debian 13 for the gateway and three game services. The Trivy 0.69.3 OS-package review identified available fixes, including zlib, zstd and PAM in the Debian 12 frontend, OpenSSL and zstd in the Debian 13 gateway, and BusyBox and OpenSSL in Alpine PostgreSQL. The Compose build now uses Debian 13 for the frontend and applies distribution updates to all nine demo images. Caddy retains its 2.11.9 base. [Alpine security database](https://secdb.alpinelinux.org/) · [Debian Security Tracker](https://security-tracker.debian.org/tracker/)
+
+A fresh Ubuntu runner rebuilt and started all nine images from the updated Compose configuration. It confirmed Caddy 2.11.9, the HTTP-to-HTTPS redirect, the HTTPS health response and HSTS header, and the frontend page over HTTPS. The Trivy OS-package scan recorded these results after the rebuild. [Container verification run and raw scan artifact](https://github.com/elienigma/AI-Arcade-Development/actions/runs/47476983722)
+
+| Rebuilt image | OS | Findings | High | Critical | Fix version listed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Frontend | Debian 13.8 | 189 | 46 | 0 | 0 |
+| Gateway, Mystery, Kitchen and Quiz (each) | Debian 13.8 | 193 | 47 | 0 | 0 |
+| Caddy, PostgreSQL and Mailpit (each) | Alpine 3.24.4 | 0 | 0 | 0 | 0 |
+| Redis | Alpine 3.22.8 | 0 | 0 | 0 | 0 |
+
+The remaining Debian findings had no fixed package version listed in the scanner database at the time of the check. Counts are package findings per image, so the same advisory can appear across several packages or images. The scan covered OS packages. The application dependency audit is recorded above. The refreshed stack was verified on the hosted runner after the local Alpine build encountered a transient package-mirror DNS error.
+
+Both test installers built, installed and launched successfully in separate fresh GitHub-hosted jobs on Windows and Ubuntu 22.04. Each smoke test verified the packaged frontend and healthy responses from the gateway and all three game services. The test used application snapshot `23f75a50bf4be31624a49638e0ed3e9bece0af2f`. The run retained `arcade-exe` and `arcade-deb` as test artifacts and skipped release publication. [Installer verification run and artifacts](https://github.com/elienigma/AI-Arcade-Development/actions/runs/47474904115)
